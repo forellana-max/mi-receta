@@ -1,5 +1,5 @@
 // Service worker: deja la app disponible sin conexión (incluido el OCR) y muestra notificaciones.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'ocr/tesseract.min.js', 'ocr/worker.min.js', 'ocr/lang/spa.traineddata.gz'];
 const OCR_CORES = ['ocr/tesseract-core-lstm.wasm.js', 'ocr/tesseract-core-simd-lstm.wasm.js', 'ocr/tesseract-core-relaxedsimd-lstm.wasm.js'];
@@ -23,15 +23,21 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const heavy = url.pathname.includes('/ocr/'); // pesado y casi nunca cambia: primero caché
   e.respondWith((async () => {
-    const hit = await caches.match(e.request, { ignoreSearch: true });
-    if (hit) return hit;
+    if (heavy) {
+      const hit = await caches.match(e.request, { ignoreSearch: true });
+      if (hit) return hit;
+    }
     try {
-      const r = await fetch(e.request);
-      if (r.ok && new URL(e.request.url).origin === location.origin) (await caches.open(VERSION)).put(e.request, r.clone());
+      // La app (HTML, JS, CSS) va primero a la red para que las actualizaciones lleguen solas.
+      const r = await fetch(e.request, heavy ? undefined : { cache: 'no-cache' });
+      if (r.ok && url.origin === location.origin) (await caches.open(VERSION)).put(e.request, r.clone());
       return r;
     } catch (err) {
-      return (await caches.match('index.html')) || Response.error();
+      const hit = await caches.match(e.request, { ignoreSearch: true });
+      return hit || (await caches.match('index.html')) || Response.error();
     }
   })());
 });

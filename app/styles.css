@@ -53,5 +53,15 @@ details summary{font-weight:700;min-height:40px;display:flex;align-items:center}
 .ringbox{background:var(--sheet);border-radius:14px;padding:22px;max-width:360px;width:100%;text-align:center;animation:pulse 1s infinite alternate}
 .ringbox .big{font-size:3rem}.ringbox p{color:var(--soft)}
 @keyframes pulse{to{box-shadow:0 0 0 10px #2F7D5B33}}
+.dosewrap{display:flex;gap:6px;align-items:stretch}
+.dosewrap .dose{flex:1;min-width:0}
+.edit{flex:none;width:48px;font:inherit;font-size:1.2rem;color:var(--ink);background:#fff8;border:1px solid var(--rule);border-radius:4px;min-height:48px}
+.edit:active{background:var(--rule)}
+.ringbox.editbox{width:100%;max-height:92vh;overflow-y:auto;text-align:left;animation:none;font:inherit;background:var(--sheet);border:0;min-height:0}
+.ringbox.editbox h2{margin-top:0}
+.opts{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:10px;background:#fff}
+.opt input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.opt span{display:flex;flex-direction:column}.opt small{color:var(--soft)}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;max-width:90%;opacity:0;pointer-events:none;transition:.25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
