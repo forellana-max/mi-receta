@@ -33,6 +33,13 @@ ul.f{padding-left:20px;margin:0;color:var(--soft);font-size:.92rem}
   <h1>Mi Receta</h1>
   <p class="sub">Saca una foto a tu receta y recibe el cronograma con alarmas para cada medicamento.</p>
 
+  <section class="card me hide" id="invite">
+    <h2>Te invitaron a una receta compartida</h2>
+    <p>Instala la app y, dentro, toca <b>Unirme con un código</b>. Tu código:</p>
+    <p id="invcode" style="font:700 1.2rem ui-monospace,Consolas,monospace;text-align:center;background:#fff;border:1px dashed var(--rule);border-radius:8px;padding:10px;word-break:break-all;user-select:all"></p>
+    <p class="small" id="invios">En iPhone, instala primero la app (pasos abajo) y luego pega el código dentro.</p>
+  </section>
+
   <section class="card" id="android">
     <h2>Android <span class="tag hide" id="tagA">tu teléfono</span></h2>
     <a class="btn" href="MiReceta.apk" download>Descargar la app (APK)</a>
@@ -60,7 +67,7 @@ ul.f{padding-left:20px;margin:0;color:var(--soft);font-size:.92rem}
     <h2>Privacidad</h2>
     <ul class="f">
       <li>La foto se lee en tu teléfono; no se sube a ningún servidor.</li>
-      <li>Los medicamentos se guardan solo en tu teléfono.</li>
+      <li>Los medicamentos se guardan en tu teléfono. Solo si tú eliges "Compartir receta", medicamentos y dosis se guardan además en la nube (Google Firebase, Santiago de Chile) y los ve quien tenga el código. No se guardan nombres de pacientes ni la foto.</li>
       <li>Es una ayuda de recordatorio: no reemplaza la indicación de tu médico.</li>
     </ul>
   </section>
@@ -72,6 +79,15 @@ ul.f{padding-left:20px;margin:0;color:var(--soft);font-size:.92rem}
   var isAndroid = /android/i.test(ua);
   var a = document.getElementById('android'), i = document.getElementById('ios');
   var main = a.parentNode;
+  var m = /sala=([a-z0-9-]+)/i.exec(location.hash || '');
+  if (m) {
+    var raw = m[1].toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (raw.length === 16) {
+      document.getElementById('invcode').textContent = raw.replace(/(.{4})(?=.)/g, '$1-');
+      document.getElementById('invite').classList.remove('hide');
+      main.insertBefore(document.getElementById('invite'), main.querySelector('.card'));
+    }
+  }
   if (isIOS) { i.classList.add('me'); document.getElementById('tagI').classList.remove('hide'); main.insertBefore(i, a); }
   else if (isAndroid) { a.classList.add('me'); document.getElementById('tagA').classList.remove('hide'); }
 })();

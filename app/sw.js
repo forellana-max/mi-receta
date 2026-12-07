@@ -1,5 +1,5 @@
 // Service worker: deja la app disponible sin conexión (incluido el OCR) y muestra notificaciones.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'ocr/tesseract.min.js', 'ocr/worker.min.js', 'ocr/lang/spa.traineddata.gz'];
 const OCR_CORES = ['ocr/tesseract-core-lstm.wasm.js', 'ocr/tesseract-core-simd-lstm.wasm.js', 'ocr/tesseract-core-relaxedsimd-lstm.wasm.js'];
