@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2F7D5B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi Receta">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Mi Receta</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Mi Receta</h1><p>Cronograma y alarmas de medicamentos</p></header>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <button data-tab="hoy"><span>💊</span>Hoy</button>
+  <button data-tab="scan"><span>📷</span>Escanear</button>
+  <button data-tab="set"><span>⚙️</span>Ajustes</button>
+</nav>
+<script src="ocr/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

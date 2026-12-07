@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2F7D5B">
+<title>Mi Receta: instalar</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--paper:#F8F2E4;--sheet:#FFFCF4;--ink:#1A1410;--soft:#5A4F44;--rule:#E2D2BE;--green:#2F7D5B;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+img.logo{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 12px}
+h1{text-align:center;margin:0;font-size:1.9rem;letter-spacing:-.02em}
+.sub{text-align:center;color:var(--soft);margin:6px 0 22px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:16px;margin-top:14px}
+.card.me{border:2px solid var(--green)}
+h2{margin:0 0 8px;font-size:1.1rem}
+ol{margin:8px 0 0;padding-left:22px}li{margin:6px 0}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:15px;border-radius:10px;background:var(--green);color:#fff;margin-top:12px}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.small{color:var(--soft);font-size:.85rem;margin-top:10px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;background:var(--green);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.hide{display:none}
+ul.f{padding-left:20px;margin:0;color:var(--soft);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-192.png" alt="Icono de Mi Receta">
+  <h1>Mi Receta</h1>
+  <p class="sub">Saca una foto a tu receta y recibe el cronograma con alarmas para cada medicamento.</p>
+
+  <section class="card" id="android">
+    <h2>Android <span class="tag hide" id="tagA">tu teléfono</span></h2>
+    <a class="btn" href="MiReceta.apk" download>Descargar la app (APK)</a>
+    <ol>
+      <li>Abre el archivo descargado.</li>
+      <li>Si el teléfono lo pide, permite "Instalar apps desconocidas" para el navegador.</li>
+      <li>Abre <b>Mi Receta</b> desde el icono y acepta los permisos de cámara y notificaciones.</li>
+    </ol>
+    <p class="small">Las alarmas suenan aunque la app esté cerrada. En Ajustes de la app puedes probarlas.</p>
+  </section>
+
+  <section class="card" id="ios">
+    <h2>iPhone / iPad <span class="tag hide" id="tagI">tu teléfono</span></h2>
+    <a class="btn" href="app/">Abrir Mi Receta</a>
+    <ol>
+      <li>Abre este link en <b>Safari</b>.</li>
+      <li>Toca el botón <b>Compartir</b> (cuadrado con flecha).</li>
+      <li>Elige <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>.</li>
+      <li>Abre <b>Mi Receta</b> desde el icono nuevo.</li>
+    </ol>
+    <p class="small">Para las alarmas con la app cerrada, en Ajustes usa "Agregar al calendario": el iPhone avisará solo. Las notificaciones directas piden iOS 16.4 o superior.</p>
+  </section>
+
+  <section class="card">
+    <h2>Privacidad</h2>
+    <ul class="f">
+      <li>La foto se lee en tu teléfono; no se sube a ningún servidor.</li>
+      <li>Los medicamentos se guardan solo en tu teléfono.</li>
+      <li>Es una ayuda de recordatorio: no reemplaza la indicación de tu médico.</li>
+    </ul>
+  </section>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /android/i.test(ua);
+  var a = document.getElementById('android'), i = document.getElementById('ios');
+  var main = a.parentNode;
+  if (isIOS) { i.classList.add('me'); document.getElementById('tagI').classList.remove('hide'); main.insertBefore(i, a); }
+  else if (isAndroid) { a.classList.add('me'); document.getElementById('tagA').classList.remove('hide'); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Mi Receta",
+  "short_name": "Mi Receta",
+  "description": "Lee tu receta con la cámara y programa el cronograma y las alarmas de tus medicamentos.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F2E4",
+  "theme_color": "#2F7D5B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
