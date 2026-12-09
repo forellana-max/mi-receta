@@ -73,3 +73,6 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green)}
 
 .medact{display:flex;gap:14px;flex:none}
 .photo{width:100%;margin-top:8px;border:1px solid var(--rule);border-radius:4px}
+.chip{font:inherit;font-weight:600;color:var(--green);background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:8px 14px;min-height:44px}
+.chip:active{background:var(--rule)}
+.medact{align-items:center}
