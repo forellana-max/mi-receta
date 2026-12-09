@@ -70,3 +70,6 @@ details summary{font-weight:700;min-height:40px;display:flex;align-items:center}
 .btn:disabled{opacity:.5}
 
 input[type=radio],input[type=checkbox]{accent-color:var(--green)}
+
+.medact{display:flex;gap:14px;flex:none}
+.photo{width:100%;margin-top:8px;border:1px solid var(--rule);border-radius:4px}
